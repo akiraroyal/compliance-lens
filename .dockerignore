@@ -1,0 +1,7 @@
+venv
+__pycache__
+.git
+.env
+chroma_db
+*.pyc
+.DS_Store

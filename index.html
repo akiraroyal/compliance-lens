@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Compliance Lens — Document Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+
+
+  <div class="grid-bg" aria-hidden="true"></div>
+  <div class="scanline" aria-hidden="true"></div>
+
+  <div class="shell">
+
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">Compliance Lens</div>
+          <div class="brand-sub">Hybrid RAG system for searching financial compliance and regulatory documents.</div>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-label">SYSTEM STATUS</div>
+        <div class="status-row">
+          <span class="status-dot active"></span>
+          <span class="status-text">Hybrid RAG Online</span>
+        </div>
+        <div class="status-row">
+          <span class="status-dot active"></span>
+          <span class="status-text">Vector DB Connected</span>
+        </div>
+        <div class="status-row">
+          <span class="status-dot active"></span>
+          <span class="status-text">Cross-Encoder Ready</span>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-label">PIPELINE</div>
+        <div class="pipeline-step">
+          <div class="step-dot"></div>
+          <span>Keyword Search</span>
+        </div>
+        <div class="pipeline-connector"></div>
+        <div class="pipeline-step">
+          <div class="step-dot"></div>
+          <span>Semantic Retrieval</span>
+        </div>
+        <div class="pipeline-connector"></div>
+        <div class="pipeline-step">
+          <div class="step-dot"></div>
+          <span>RRF Fusion</span>
+        </div>
+        <div class="pipeline-connector"></div>
+        <div class="pipeline-step">
+          <div class="step-dot"></div>
+          <span>Re-ranking</span>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-label">USE CASES</div>
+        <div class="use-case-list">
+          <div class="use-case">KYC &amp; Onboarding</div>
+          <div class="use-case">Compliance Lookup</div>
+          <div class="use-case">Risk Procedures</div>
+          <div class="use-case">Policy Retrieval</div>
+          <div class="use-case">Fraud Escalation</div>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-label">MODEL</div>
+        <div class="model-tag">Azure OpenAI · GPT-4</div>
+        <div class="model-tag">MiniLM Reranker</div>
+      </div>
+    </aside>
+
+    <!-- Main panel -->
+    <main class="main">
+
+      <!-- Top bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="doc-indicator" id="docIndicator">
+            <div class="doc-dot idle"></div>
+            <span id="docLabel">No document loaded</span>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="badge-pill">HYBRID RRF</div>
+          <div class="badge-pill accent">LIVE</div>
+        </div>
+      </header>
+
+
+      <div class="upload-zone" id="uploadZone">
+        <div class="upload-inner">
+          <div class="upload-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+          </div>
+          <div class="upload-text">
+            <span class="upload-primary">Upload a financial document</span>
+            <span class="upload-secondary">PDF or TXT — compliance manuals, risk policies, filings</span>
+          </div>
+          <div class="upload-controls">
+            <label class="file-label" for="file">
+              <input id="file" type="file" accept=".txt,.pdf" />
+              Choose File
+            </label>
+            <button id="uploadBtn" type="button">Index Document</button>
+          </div>
+        </div>
+        <div id="uploadStatus" class="upload-status"></div>
+        <div class="progress-bar-wrap" id="progressWrap" style="display:none">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+      </div>
+
+
+      <div class="samples" id="samplesRow">
+        <div class="samples-label">Try asking —</div>
+        <button class="sample-chip" data-q="What are the KYC requirements for high-risk clients?">KYC requirements</button>
+        <button class="sample-chip" data-q="What triggers a suspicious activity report?">SAR triggers</button>
+        <button class="sample-chip" data-q="What documentation is required for enhanced due diligence?">EDD documentation</button>
+        <button class="sample-chip" data-q="What are the risk thresholds for manual review?">Risk thresholds</button>
+      </div>
+
+
+      <div id="chat" class="chat"></div>
+
+
+      <div class="input-row">
+        <div class="input-wrap">
+          <input id="msg" type="text" placeholder="Ask about policies, procedures, compliance rules…" autocomplete="off" />
+        </div>
+        <button id="send" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="22" y1="2" x2="11" y2="13"/>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+          </svg>
+          Send
+        </button>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="/static/main.js"></script>
+</body>
+</html>
